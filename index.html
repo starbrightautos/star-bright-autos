@@ -80,7 +80,7 @@ cars.forEach((c,i)=>{
  <h3 style="margin:8px 0">${c.name}</h3>
  <div class="price">$${c.price.toLocaleString()}</div>
  <p style="font-size:13px;margin-top:4px">Clean Title • Balance after $500 card: <b>$${(c.price-500).toLocaleString()}</b></p>
- <button class="btn" onclick="reserve(${i})">Reserve with $500 Gift Card</button>
+ <button class="btn" onclick="reserve(${i})">Reserve with $500 Gift Card</button> <button class="btn btn-yellow" onclick="payWithFlutterwave(${c.price}, '${c.name}')">Pay Now</button>
  </div></div>`;
 });
 document.getElementById('cars').innerHTML=html;
@@ -112,6 +112,27 @@ function reserve(i){
 }
 function showGift(){document.getElementById('giftSection').scrollIntoView({behavior:'smooth'});}
 function showCars(){document.getElementById('carsSection').scrollIntoView({behavior:'smooth'});}
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<script>
+function payWithFlutterwave(amount, carName) {
+  FlutterwaveCheckout({
+    public_key: "FLWPUBK_TEST-ec0b0e43a70a14694e3481ee79006da2-X",
+    tx_ref: "STARBRIGHT-" + Date.now(),
+    amount: amount,
+    currency: "USD",
+    payment_options: "card, banktransfer, ussd",
+    customer: { email: "customer@gmail.com", name: "Starbright Customer" },
+    customizations: { title: "Starbright Autos", description: "Payment for " + carName },
+    callback: function (data) {
+      if (data.status === "successful") {
+        alert("Payment successful! Ref: " + data.transaction_id);
+      } else {
+        alert("Payment not complete. Try again.");
+      }
+    },
+    onclose: function() {}
+  });
+}
 </script>
 </body>
 </html>
