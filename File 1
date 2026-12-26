@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Bright Autos - Texas Cars | Worldwide Delivery</title>
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2;color:#222}
+.header{background:#001a4d;color:white;padding:20px;text-align:center}
+.header h1{color:#ffcc00;margin:0}
+.hero{background:#0033aa;color:white;padding:30px 15px;text-align:center}
+.btn{background:#ffcc00;border:none;padding:15px;width:100%;font-weight:bold;border-radius:10px;font-size:16px;margin-top:10px;cursor:pointer}
+.btn-blue{background:#001a4d;color:white}
+.card{background:white;margin:15px;padding:15px;border-radius:12px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.car{background:white;margin:15px;padding:15px;border-radius:12px}
+.car img{width:100%;border-radius:10px}
+.small{font-size:13px;color:#555;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>STAR BRIGHT AUTOS</h1><p>Texas Cars. Easy Deposit. Worldwide Delivery.</p></div>
+
+<div class="hero">
+<h2>Texas Cars. Easy Deposit. Worldwide Delivery.</h2>
+<p>Buy a $500 Gift Card. Use it to reserve any car in Dallas, Houston, and Austin. We deliver cars to customers around the world.</p>
+<p><strong>We ship worldwide. Delivery cost depends on your destination.</strong></p>
+</div>
+
+<div class="card">
+<h2>$500 Gift Card</h2>
+<p>Use it as a deposit for any car. Valid for 30 days. Accepted worldwide.</p>
+<input id="giftName" placeholder="Your full name">
+<input id="giftEmail" placeholder="Your email address">
+<button class="btn" onclick="payWithFlutterwave(500, 'Gift Card')">Buy Card - $500</button>
+<p class="small">Secure payment via Flutterwave. Worldwide delivery available after purchase.</p>
+</div>
+
+<div class="card">
+<h3>Redeem Your Gift Card</h3>
+<p>Have a code? Enter it to reserve a car.</p>
+<input placeholder="Enter code e.g. SB-500-XXXX">
+<button class="btn btn-blue" onclick="alert('Please enter your Gift Card code to apply $500 to your car reservation.')">Check and Apply $500</button>
+</div>
+
+<div style="padding:0 15px"><h2>Cars in Texas</h2><p>All cars are available for worldwide delivery.</p></div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800">
+<h3>2022 Toyota Camry</h3>
+<p>Dallas, TX | $13,500</p>
+<p>Available for worldwide delivery. Delivery cost depends on your country.</p>
+<button class="btn" onclick="payWithFlutterwave(13500, '2022 Toyota Camry')">Pay Now - $13,500</button>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1605559424843-9e4c228f24d9?w=800">
+<h3>2021 Honda Accord</h3>
+<p>Houston, TX | $12,800</p>
+<p>Available for worldwide delivery. Delivery cost depends on your country.</p>
+<button class="btn" onclick="payWithFlutterwave(12800, '2021 Honda Accord')">Pay Now - $12,800</button>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800">
+<h3>2020 Ford Mustang</h3>
+<p>Austin, TX | $18,500</p>
+<p>Available for worldwide delivery. Delivery cost depends on your country.</p>
+<button class="btn" onclick="payWithFlutterwave(18500, '2020 Ford Mustang')">Pay Now - $18,500</button>
+</div>
+
+<div class="card">
+<h3>Worldwide Delivery</h3>
+<p>We deliver to the USA, Canada, United Kingdom, Nigeria, Ghana, Kenya, South Africa, UAE, Australia, and many more countries.</p>
+<p>After payment, our team will contact you to confirm your delivery address and shipping cost.</p>
+</div>
+
+<div class="card">
+<h3>Become an Agent</h3>
+<p>Sell Gift Cards and Cars Worldwide. Earn $25 per Gift Card and $300 per Car Sold.</p>
+<input placeholder="Agent full name">
+<input placeholder="Phone / WhatsApp">
+<input placeholder="City and Country">
+<button class="btn" onclick="alert('Thank you. Your agent application has been received. We will contact you shortly.')">Join as an Agent</button>
+</div>
+
+<p style="text-align:center;padding:20px;font-size:13px">Star Bright Autos, Texas, USA<br>Worldwide Delivery Available<br>Secure Payment via Flutterwave</p>
+
+<script>
+function payWithFlutterwave(amount, itemName){
+  var name = document.getElementById('giftName') ? document.getElementById('giftName').value : "";
+  var email = document.getElementById('giftEmail') ? document.getElementById('giftEmail').value : "";
+  if(!email){ email = "customer@starbrightautos.com"; }
+  if(!name){ name = "Star Bright Customer"; }
+
+  FlutterwaveCheckout({
+    public_key: "FLWPUBK_TEST-XXXXXXXXXXXXXXXXXXXX-X",
+    tx_ref: "SBA-" + Date.now(),
+    amount: amount,
+    currency: "USD",
+    payment_options: "card, banktransfer, ussd",
+    customer: { email: email, name: name },
+    customizations: { title: "Star Bright Autos", description: "Payment for " + itemName + " - Worldwide Delivery Available", logo: "" },
+    callback: function(data){ alert("Payment successful! Reference: " + data.transaction_id + ". Our team will contact you about worldwide delivery."); },
+    onclose: function(){ }
+  });
+}
+</script>
+</body>
+</html>
